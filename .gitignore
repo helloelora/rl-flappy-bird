@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.ipynb_checkpoints/
+
+# LaTeX build artefacts
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local notebooks not part of the submission
+FB.ipynb
+RL_TP04_MC_Control_QLearning_and_expected_Sarsa_(1).ipynb
+
+# Old / superseded figure files
+cell_8_output.png
+cell_9_output.png
+cell_10_output.png
+cell_11_output.png
+sarsa_cell_8.png
+sarsa_cell_9.png
+sarsa_cell_10.png
+sarsa_cell_14.png
+sarsa_cell_15.png
+mc_to_cjeck.png
+to_check.png
+to_check2.png
