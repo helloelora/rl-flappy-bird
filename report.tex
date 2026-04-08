@@ -50,7 +50,10 @@ We use $\alpha=0.01$ and $\gamma=1$. The task is episodic and
 undiscounted. Exploration is $\varepsilon$-greedy, with
 $\varepsilon_0=1.0$, multiplicative decay $0.99997$ per episode and a
 floor at $\varepsilon_{\min}=0.05$. For Sarsa we use $\lambda=0.8$ with
-accumulating traces.
+accumulating traces. We initially trained MC for $2\times 10^{5}$
+episodes but the rolling-mean reward had already plateaued by
+$\sim\!1.75\times 10^{5}$, so we kept the shorter horizon for both
+agents to save compute without losing final performance.
 
 \paragraph{Agent 1 -- Monte Carlo control.}
 We use an every-visit MC control agent. Each episode is generated under
@@ -125,6 +128,9 @@ back-propagates the TD error through the recent trajectory via the
 trace. MC, by contrast, waits for the end of the episode and updates
 each visited state with a single noisy return sample. The trace is
 what gives Sarsa($\lambda$) its lower variance and faster convergence.
+Quantitatively, Sarsa($\lambda$) reaches the asymptotic level of MC
+($\sim\!150$) after only $\sim\!7\times 10^{4}$ episodes, which is less
+than half of what MC needs.
 
 We then evaluate each agent on 20 fresh episodes. We cap each episode
 at a maximum number of steps, otherwise the policies never die and
@@ -212,14 +218,19 @@ moderate values work well.
 \paragraph{The two TFB environments.}
 \texttt{TextFlappyBird-v0} returns the vector $(\Delta x,\Delta y)$.
 This is a compact and fully Markovian state, with only $\sim\!600$
-reachable cells. Tabular methods are perfectly adequate.
+reachable cells. Tabular methods are perfectly adequate. The price of
+this compactness is that the state is hand-engineered: the agent never
+learns from perception, so nothing of what it has learnt would
+transfer to a realistic visual setting.
 \texttt{TextFlappyBird-screen-v0} returns the full character grid as
 observation. The state space is now exponential in the screen size.
 Tabular methods become infeasible, as most states are seen at most
 once. One then has to use a function approximator, such as
 semi-gradient Sarsa or DQN, on top of the screen tensor. The screen
 version is a strictly harder learning problem, but it provides a much
-more general perceptual interface.
+more general perceptual interface. Its main limitation is the cost:
+training is much longer and the state-space explosion makes credit
+assignment harder.
 
 \paragraph{Transfer to the original Flappy Bird.}
 The original \texttt{flappy-bird-gym} environment exposes either an RGB
