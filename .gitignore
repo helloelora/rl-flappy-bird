@@ -4,7 +4,9 @@ __pycache__/
 *.pyo
 .ipynb_checkpoints/
 
-# LaTeX build artefacts
+# LaTeX source and build artefacts (not part of the public repo)
+report.tex
+Assignment_RL.pdf
 *.aux
 *.log
 *.out
