@@ -124,3 +124,4 @@ roughly 20–40 minutes on a Colab CPU.
 
 1. Sutton, R. S., Barto, A. G. *Reinforcement Learning: An Introduction*. 2nd edn. MIT Press, 2018.
 2. Christodoulidis, S. *Text Flappy Bird Gym*. https://gitlab-research.centralesupelec.fr/stergios.christodoulidis/text-flappy-bird-gym
+3. Talendar. *Flappy Bird Gym*. https://github.com/Talendar/flappy-bird-gym
